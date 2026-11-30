@@ -14,4 +14,8 @@ class Propietario extends Model
         'telefono',
         'email',
     ];
+
+    public function mascotas() { 
+        return $this->hasMany(Mascota::class);
+    }
 }

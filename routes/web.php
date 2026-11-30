@@ -4,8 +4,9 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Http\Controllers\PropietarioController;
 
-Route::get('/propietarios/crear', [PropietarioController::class, 'create'])->name('propietarios.create');
-Route::post('/propietarios', [PropietarioController::class, 'store'])->name('propietarios.store');
+Route::get('/administrador/mascotas', [MascotaController::class, 'index'])->name('mascotas.index');
+Route::post('/administrador/mascotas', [MascotaController::class, 'store'])->name('mascotas.store');
+Route::delete('/administrador/mascotas/{mascota}', [MascotaController::class, 'destroy'])->name('mascotas.destroy');
 
 // Ruta principal que muestra la vista del login
 Route::get('/', function () {
