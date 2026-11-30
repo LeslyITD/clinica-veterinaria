@@ -3,10 +3,8 @@
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Http\Controllers\PropietarioController;
-
-Route::get('/administrador/mascotas', [MascotaController::class, 'index'])->name('mascotas.index');
-Route::post('/administrador/mascotas', [MascotaController::class, 'store'])->name('mascotas.store');
-Route::delete('/administrador/mascotas/{mascota}', [MascotaController::class, 'destroy'])->name('mascotas.destroy');
+use App\Http\Controllers\MascotaController;
+use App\Http\Controllers\VeterinarioController;
 
 // Ruta principal que muestra la vista del login
 Route::get('/', function () {
@@ -41,11 +39,16 @@ Route::get('/propietario', function () {
     return view('propietario.dashboard');
 });
 
-// Rutas adicionales de administrador
-Route::get('/administrador/mascotas', function () {
-    return view('administrador.mascotas');
-});
+// Módulo de Propietarios
+Route::get('/propietarios/crear', [PropietarioController::class, 'create'])->name('propietarios.create');
+Route::post('/propietarios', [PropietarioController::class, 'store'])->name('propietarios.store');
 
-Route::get('/administrador/veterinarios', function () {
-    return view('administrador.veterinarios');
-});
+// Módulo de Mascotas
+Route::get('/administrador/mascotas', [MascotaController::class, 'index'])->name('mascotas.index');
+Route::post('/administrador/mascotas', [MascotaController::class, 'store'])->name('mascotas.store');
+Route::delete('/administrador/mascotas/{mascota}', [MascotaController::class, 'destroy'])->name('mascotas.destroy');
+
+// Módulo de Veterinarios
+Route::get('/administrador/veterinarios', [VeterinarioController::class, 'index'])->name('veterinarios.index');
+Route::post('/administrador/veterinarios', [VeterinarioController::class, 'store'])->name('veterinarios.store');
+Route::delete('/administrador/veterinarios/{veterinario}', [VeterinarioController::class, 'destroy'])->name('veterinarios.destroy');
