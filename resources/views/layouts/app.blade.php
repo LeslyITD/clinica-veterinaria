@@ -15,6 +15,7 @@
                 <li><a href="{{ route('propietarios.create') }}" class="{{ request()->is('propietarios*') ? 'active' : '' }}">👥 Propietarios</a></li>
                 <li><a href="{{ url('/administrador/mascotas') }}" class="{{ request()->is('administrador/mascotas*') ? 'active' : '' }}">🐶 Mascotas</a></li>
                 <li><a href="{{ url('/administrador/veterinarios') }}" class="{{ request()->is('administrador/veterinarios*') ? 'active' : '' }}">🩺 Veterinarios</a></li>
+                <li><a href="{{ url('/administrador/citas') }}">📅 Citas Médicas</a></li>
             </ul>
         </aside>
 
