@@ -5,6 +5,7 @@ use Illuminate\Http\Request;
 use App\Http\Controllers\PropietarioController;
 use App\Http\Controllers\MascotaController;
 use App\Http\Controllers\VeterinarioController;
+use App\Http\Controllers\CitaController;
 
 // Ruta principal que muestra la vista del login
 Route::get('/', function () {
@@ -52,3 +53,9 @@ Route::delete('/administrador/mascotas/{mascota}', [MascotaController::class, 'd
 Route::get('/administrador/veterinarios', [VeterinarioController::class, 'index'])->name('veterinarios.index');
 Route::post('/administrador/veterinarios', [VeterinarioController::class, 'store'])->name('veterinarios.store');
 Route::delete('/administrador/veterinarios/{veterinario}', [VeterinarioController::class, 'destroy'])->name('veterinarios.destroy');
+
+// Módulo de Citas Médicas
+Route::get('/administrador/citas', [CitaController::class, 'index'])->name('citas.index');
+Route::post('/administrador/citas', [CitaController::class, 'store'])->name('citas.store');
+Route::patch('/administrador/citas/{cita}/completar', [CitaController::class, 'completar'])->name('citas.completar');
+Route::delete('/administrador/citas/{cita}', [CitaController::class, 'destroy'])->name('citas.destroy');
