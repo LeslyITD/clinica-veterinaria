@@ -28,6 +28,7 @@ CREATE TABLE `citas` (
   `veterinario_id` bigint unsigned NOT NULL,
   `fecha_hora` datetime NOT NULL,
   `motivo` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `diagnostico` text COLLATE utf8mb4_unicode_ci,
   `estado` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Pendiente',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
@@ -45,7 +46,7 @@ CREATE TABLE `citas` (
 
 LOCK TABLES `citas` WRITE;
 /*!40000 ALTER TABLE `citas` DISABLE KEYS */;
-INSERT INTO `citas` VALUES (1,1,1,'2026-12-01 10:00:00','Vacunación anual y desparasitación','Pendiente','2026-11-30 15:49:25','2026-11-30 15:49:25'),(2,2,2,'2026-11-30 16:30:00','Control postoperatorio','Atendida','2026-11-30 15:49:25','2026-11-30 15:49:25');
+INSERT INTO `citas` VALUES (1,1,1,'2026-12-01 10:00:00','Vacunación anual y desparasitación',NULL,'Pendiente','2026-11-30 15:49:25','2026-11-30 15:49:25'),(2,2,2,'2026-11-30 16:30:00','Control postoperatorio',NULL,'Atendida','2026-11-30 15:49:25','2026-11-30 15:49:25');
 /*!40000 ALTER TABLE `citas` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -122,7 +123,7 @@ CREATE TABLE `migrations` (
   `migration` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `batch` int NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -131,7 +132,7 @@ CREATE TABLE `migrations` (
 
 LOCK TABLES `migrations` WRITE;
 /*!40000 ALTER TABLE `migrations` DISABLE KEYS */;
-INSERT INTO `migrations` VALUES (1,'2014_10_12_000000_create_users_table',1),(2,'2014_10_12_100000_create_password_reset_tokens_table',1),(3,'2019_08_19_000000_create_failed_jobs_table',1),(4,'2019_12_14_000001_create_personal_access_tokens_table',1),(5,'2026_11_12_225917_create_propietarios_table',1),(6,'2026_11_30_083426_create_mascotas_table',1),(7,'2026_11_30_101542_create_veterinarios_table',1),(8,'2026_11_30_103001_create_citas_table',1);
+INSERT INTO `migrations` VALUES (1,'2014_10_12_000000_create_users_table',1),(2,'2014_10_12_100000_create_password_reset_tokens_table',1),(3,'2019_08_19_000000_create_failed_jobs_table',1),(4,'2019_12_14_000001_create_personal_access_tokens_table',1),(5,'2026_11_12_225917_create_propietarios_table',1),(6,'2026_11_30_083426_create_mascotas_table',1),(7,'2026_11_30_101542_create_veterinarios_table',1),(8,'2026_11_30_103001_create_citas_table',1),(9,'2026_12_01_105408_add_diagnostico_to_citas_table',2);
 /*!40000 ALTER TABLE `migrations` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -290,4 +291,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-30  5:49:38
+-- Dump completed on 2026-12-01  6:19:12

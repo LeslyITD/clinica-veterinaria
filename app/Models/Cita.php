@@ -9,7 +9,7 @@ class Cita extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['mascota_id', 'veterinario_id', 'fecha_hora', 'motivo', 'estado'];
+    protected $fillable = ['mascota_id', 'veterinario_id', 'fecha_hora', 'motivo', 'diagnostico', 'estado'];
 
     public function mascota()
     {

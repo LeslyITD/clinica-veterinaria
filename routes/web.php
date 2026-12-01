@@ -6,38 +6,60 @@ use App\Http\Controllers\PropietarioController;
 use App\Http\Controllers\MascotaController;
 use App\Http\Controllers\VeterinarioController;
 use App\Http\Controllers\CitaController;
+use App\Models\Propietario;
+use App\Models\Mascota;
+use App\Models\Veterinario;
+use App\Models\Cita;
 
-// Ruta principal que muestra la vista del login
+// Login
 Route::get('/', function () {
     return view('auth.login');
-});
+})->name('login');
 
-// Ruta simulada para procesar el login
 Route::post('/login', function (Request $request) {
     $rol = $request->input('rol');
 
-    if ($rol == 'admin') {
-        return redirect('/administrador');
-    } elseif ($rol == 'vet') {
-        return redirect('/veterinario');
-    } elseif ($rol == 'prop') {
-        return redirect('/propietario');
+    if (in_array($rol, ['admin', 'vet', 'prop'])) {
+        session(['rol' => $rol]);
+        return match ($rol) {
+            'admin' => redirect('/administrador'),
+            'vet'   => redirect('/veterinario'),
+            'prop'  => redirect('/propietario'),
+        };
     }
 
+    return redirect('/')->with('error', 'Seleccione un rol válido para ingresar.');
+});
+
+Route::get('/logout', function () {
+    session()->forget('rol');
     return redirect('/');
-});
+})->name('logout');
 
-// Rutas para los dashboard de cada rol
+// Dashboard Administrador
 Route::get('/administrador', function () {
-    return view('administrador.dashboard');
+    if (session('rol') !== 'admin') return redirect('/');
+    return view('administrador.dashboard', [
+        'totalPropietarios' => Propietario::count(),
+        'totalMascotas'     => Mascota::count(),
+        'totalVeterinarios' => Veterinario::count(),
+        'totalCitas'        => Cita::count(),
+    ]);
 });
 
+// Dashboard Veterinario (Agenda médica y registro de diagnóstico)
 Route::get('/veterinario', function () {
-    return view('veterinario.dashboard');
+    if (session('rol') !== 'vet') return redirect('/');
+    $citas = Cita::with(['mascota.propietario', 'veterinario'])->orderBy('fecha_hora', 'asc')->get();
+    return view('veterinario.dashboard', compact('citas'));
 });
 
+// Dashboard Propietario (Consulta de mascotas, citas e historial médico)
 Route::get('/propietario', function () {
-    return view('propietario.dashboard');
+    if (session('rol') !== 'prop') return redirect('/');
+    $mascotas = Mascota::with('propietario')->get();
+    $citas = Cita::with(['mascota', 'veterinario'])->orderBy('fecha_hora', 'desc')->get();
+    return view('propietario.dashboard', compact('mascotas', 'citas'));
 });
 
 // Módulo de Propietarios
@@ -54,8 +76,9 @@ Route::get('/administrador/veterinarios', [VeterinarioController::class, 'index'
 Route::post('/administrador/veterinarios', [VeterinarioController::class, 'store'])->name('veterinarios.store');
 Route::delete('/administrador/veterinarios/{veterinario}', [VeterinarioController::class, 'destroy'])->name('veterinarios.destroy');
 
-// Módulo de Citas Médicas
+// Módulo de Citas Médicas y Atención Clínica
 Route::get('/administrador/citas', [CitaController::class, 'index'])->name('citas.index');
 Route::post('/administrador/citas', [CitaController::class, 'store'])->name('citas.store');
 Route::patch('/administrador/citas/{cita}/completar', [CitaController::class, 'completar'])->name('citas.completar');
+Route::patch('/veterinario/citas/{cita}/atender', [CitaController::class, 'atender'])->name('citas.atender');
 Route::delete('/administrador/citas/{cita}', [CitaController::class, 'destroy'])->name('citas.destroy');
