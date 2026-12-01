@@ -9,5 +9,5 @@ Sistema web desarrollado en **Laravel 10** y **MySQL** para la administración i
 ## Instalación y Ejecución Local
 1. Clonar el repositorio:
    ```bash
-   git clone [https://github.com/LeslyITD/clinica-veterinaria.git](https://github.com/LeslyITD/clinica-veterinaria.git)
-   cd clinica-veterinaria
+   git clone https://github.com/LeslyITD/clinica-veterinaria.git
+    cd clinica-veterinaria
