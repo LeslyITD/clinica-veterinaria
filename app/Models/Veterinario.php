@@ -9,5 +9,5 @@ class Veterinario extends Model
 {
     use HasFactory;
 
-    protected $fillable = ['nombre', 'especialidad', 'telefono', 'email'];
+    protected $fillable = ['nombre', 'especialidad', 'telefono', 'email'];  
 }

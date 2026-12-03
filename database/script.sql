@@ -28,6 +28,7 @@ CREATE TABLE `citas` (
   `veterinario_id` bigint unsigned NOT NULL,
   `fecha_hora` datetime NOT NULL,
   `motivo` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `diagnostico` text COLLATE utf8mb4_unicode_ci,
   `estado` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL DEFAULT 'Pendiente',
   `created_at` timestamp NULL DEFAULT NULL,
   `updated_at` timestamp NULL DEFAULT NULL,
@@ -36,7 +37,7 @@ CREATE TABLE `citas` (
   KEY `citas_veterinario_id_foreign` (`veterinario_id`),
   CONSTRAINT `citas_mascota_id_foreign` FOREIGN KEY (`mascota_id`) REFERENCES `mascotas` (`id`) ON DELETE CASCADE,
   CONSTRAINT `citas_veterinario_id_foreign` FOREIGN KEY (`veterinario_id`) REFERENCES `veterinarios` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -45,7 +46,7 @@ CREATE TABLE `citas` (
 
 LOCK TABLES `citas` WRITE;
 /*!40000 ALTER TABLE `citas` DISABLE KEYS */;
-INSERT INTO `citas` VALUES (1,1,1,'2026-12-01 10:00:00','Vacunación anual y desparasitación','Pendiente','2026-11-30 15:49:25','2026-11-30 15:49:25'),(2,2,2,'2026-11-30 16:30:00','Control postoperatorio','Atendida','2026-11-30 15:49:25','2026-11-30 15:49:25');
+INSERT INTO `citas` VALUES (2,2,2,'2026-11-30 16:30:00','Control postoperatorio',NULL,'Atendida','2026-11-30 15:49:25','2026-11-30 15:49:25'),(4,5,2,'2026-12-08 16:00:00','Esterilizacion',NULL,'Pendiente','2026-12-04 03:48:39','2026-12-04 03:48:39');
 /*!40000 ALTER TABLE `citas` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -97,7 +98,7 @@ CREATE TABLE `mascotas` (
   PRIMARY KEY (`id`),
   KEY `mascotas_propietario_id_foreign` (`propietario_id`),
   CONSTRAINT `mascotas_propietario_id_foreign` FOREIGN KEY (`propietario_id`) REFERENCES `propietarios` (`id`) ON DELETE CASCADE
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=6 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -106,7 +107,7 @@ CREATE TABLE `mascotas` (
 
 LOCK TABLES `mascotas` WRITE;
 /*!40000 ALTER TABLE `mascotas` DISABLE KEYS */;
-INSERT INTO `mascotas` VALUES (1,1,'Max','Perro','Labrador',3,'2026-11-30 15:49:25','2026-11-30 15:49:25'),(2,2,'Michi','Gato','Siamés',2,'2026-11-30 15:49:25','2026-11-30 15:49:25');
+INSERT INTO `mascotas` VALUES (1,1,'Max','Perro','Labrador',3,'2026-11-30 15:49:25','2026-11-30 15:49:25'),(2,2,'Michi','Gato','Siamés',2,'2026-11-30 15:49:25','2026-11-30 15:49:25'),(5,4,'Sasi','Perro','Shitzu',10,'2026-12-04 03:45:45','2026-12-04 03:45:45');
 /*!40000 ALTER TABLE `mascotas` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -122,7 +123,7 @@ CREATE TABLE `migrations` (
   `migration` varchar(255) COLLATE utf8mb4_unicode_ci NOT NULL,
   `batch` int NOT NULL,
   PRIMARY KEY (`id`)
-) ENGINE=InnoDB AUTO_INCREMENT=9 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -131,7 +132,7 @@ CREATE TABLE `migrations` (
 
 LOCK TABLES `migrations` WRITE;
 /*!40000 ALTER TABLE `migrations` DISABLE KEYS */;
-INSERT INTO `migrations` VALUES (1,'2014_10_12_000000_create_users_table',1),(2,'2014_10_12_100000_create_password_reset_tokens_table',1),(3,'2019_08_19_000000_create_failed_jobs_table',1),(4,'2019_12_14_000001_create_personal_access_tokens_table',1),(5,'2026_11_12_225917_create_propietarios_table',1),(6,'2026_11_30_083426_create_mascotas_table',1),(7,'2026_11_30_101542_create_veterinarios_table',1),(8,'2026_11_30_103001_create_citas_table',1);
+INSERT INTO `migrations` VALUES (1,'2014_10_12_000000_create_users_table',1),(2,'2014_10_12_100000_create_password_reset_tokens_table',1),(3,'2019_08_19_000000_create_failed_jobs_table',1),(4,'2019_12_14_000001_create_personal_access_tokens_table',1),(5,'2026_11_12_225917_create_propietarios_table',1),(6,'2026_11_30_083426_create_mascotas_table',1),(7,'2026_11_30_101542_create_veterinarios_table',1),(8,'2026_11_30_103001_create_citas_table',1),(9,'2026_12_01_105408_add_diagnostico_to_citas_table',2);
 /*!40000 ALTER TABLE `migrations` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -208,7 +209,7 @@ CREATE TABLE `propietarios` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `propietarios_email_unique` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -217,7 +218,7 @@ CREATE TABLE `propietarios` (
 
 LOCK TABLES `propietarios` WRITE;
 /*!40000 ALTER TABLE `propietarios` DISABLE KEYS */;
-INSERT INTO `propietarios` VALUES (1,'Ana Torres Gómez','987654321','ana.torres@email.com','2026-11-30 15:49:25','2026-11-30 15:49:25'),(2,'Luis Paredes Ríos','912345678','luis.paredes@email.com','2026-11-30 15:49:25','2026-11-30 15:49:25');
+INSERT INTO `propietarios` VALUES (1,'Ana Torres Gómez','987654321','ana.torres@email.com','2026-11-30 15:49:25','2026-11-30 15:49:25'),(2,'Luis Paredes Ríos','912345678','luis.paredes@email.com','2026-11-30 15:49:25','2026-11-30 15:49:25'),(3,'Lesly Torres Dominguez','935770459','admin@gmail.com','2026-12-04 03:21:32','2026-12-04 03:21:32'),(4,'Sofia Torres','944456875','sofiatorresdominguez@gmail.com','2026-12-04 03:45:26','2026-12-04 03:45:26');
 /*!40000 ALTER TABLE `propietarios` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -268,7 +269,7 @@ CREATE TABLE `veterinarios` (
   `updated_at` timestamp NULL DEFAULT NULL,
   PRIMARY KEY (`id`),
   UNIQUE KEY `veterinarios_email_unique` (`email`)
-) ENGINE=InnoDB AUTO_INCREMENT=3 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=5 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
@@ -277,7 +278,7 @@ CREATE TABLE `veterinarios` (
 
 LOCK TABLES `veterinarios` WRITE;
 /*!40000 ALTER TABLE `veterinarios` DISABLE KEYS */;
-INSERT INTO `veterinarios` VALUES (1,'Dr. Carlos Mendoza','Medicina General','999888777','cmendoza@vetcare.com','2026-11-30 15:49:25','2026-11-30 15:49:25'),(2,'Dra. Sofía Rojas','Cirugía Veterinaria','966555444','srojas@vetcare.com','2026-11-30 15:49:25','2026-11-30 15:49:25');
+INSERT INTO `veterinarios` VALUES (2,'Dra. Sofía Rojas','Cirugía Veterinaria','966555444','srojas@vetcare.com','2026-11-30 15:49:25','2026-11-30 15:49:25'),(3,'Dr. Isaac Espinoza','Dermatología','985447562','isaacespinoza@gmail.com','2026-12-04 03:25:17','2026-12-04 03:25:17'),(4,'Dr. Jesmar Rojas','Animales Exóticos','986547896','doctorjesmar@gmail.com','2026-12-04 03:46:51','2026-12-04 03:46:51');
 /*!40000 ALTER TABLE `veterinarios` ENABLE KEYS */;
 UNLOCK TABLES;
 /*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
@@ -290,4 +291,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-11-30  5:49:38
+-- Dump completed on 2026-12-03 17:51:07

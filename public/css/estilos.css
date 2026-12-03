@@ -272,4 +272,87 @@ tr:hover td {
     border-radius: 8px;
     margin-bottom: 20px;
     font-size: 14px;
+
+
+/* === CORRECCIÓN DE FORMULARIOS Y BOTÓN VOLVER === */
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+/* Cabecera de módulo con título a la izquierda y botón Volver a la derecha */
+.modulo-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.modulo-header h2 {
+    margin: 0;
+}
+
+/* Estilo moderno para el enlace "Volver al Panel" */
+a[href$="/administrador"],
+.btn-volver {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background-color: #ffffff;
+    color: #7A1C3D;
+    border: 1.5px solid #7A1C3D;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+a[href$="/administrador"]:hover,
+.btn-volver:hover {
+    background-color: #7A1C3D;
+    color: #ffffff;
+}
+
+/* Evita que los campos del formulario se peguen o monten entre sí */
+form .form-row,
+form .row,
+form > div:first-of-type {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    align-items: flex-end;
+    margin-bottom: 16px;
+}
+
+form .form-group,
+form > div > div {
+    flex: 1 1 200px;
+    min-width: 180px;
+}
+
+form input[type="text"],
+form input[type="number"],
+form input[type="email"],
+form input[type="datetime-local"],
+form input[type="date"],
+form select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-top: 6px;
+    background-color: #fff;
+}
+
+form input:focus,
+form select:focus {
+    outline: none;
+    border-color: #00A896;
+    box-shadow: 0 0 0 3px rgba(0, 168, 150, 0.15);
+}
 }

@@ -3,14 +3,16 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Mascota;
+use App\Models\Propietario;
 
 class MascotaController extends Controller
 {
     //muestra el formulario de registro y el listado de mascotas con su propietario.
     public function index(){
         $mascotas = Mascota::with('propietario')->latest()->get();
-        $propietario = Propietario::all();
-        return view('administrador.mascota',  compact('mascotas', 'propietarios'));
+        $propietarios = Propietario::all();
+        return view('administrador.mascotas', compact('mascotas', 'propietarios'));
     }
 
     //valida y guarda una nueva mascota en la base de datos
@@ -26,7 +28,7 @@ class MascotaController extends Controller
 
         Mascota::create($request->all());
 
-        return redirect()->route('mascota.index')->with('sucess', 'Mascota registrada correctamente');
+        return redirect()->route('mascotas.index')->with('sucess', 'Mascota registrada correctamente');
     }
 
     // elimina una mascota registrada

@@ -7,18 +7,14 @@ use Illuminate\Http\Request;
 
 class VeterinarioController extends Controller
 {
-    /**
-     * Muestra el formulario de registro y el listado de médicos veterinarios.
-     */
+    //muestra el formulario de registro y el listado de médicos veterinarios
     public function index()
     {
         $veterinarios = Veterinario::latest()->get();
         return view('administrador.veterinarios', compact('veterinarios'));
     }
 
-    /**
-     * Valida y registra un nuevo veterinario en la base de datos.
-     */
+    //valida y refgistra u nuevo veterinario en la base de datos.
     public function store(Request $request)
     {
         $request->validate([
@@ -33,9 +29,7 @@ class VeterinarioController extends Controller
         return redirect()->route('veterinarios.index')->with('success', 'Veterinario registrado correctamente.');
     }
 
-    /**
-     * Elimina un veterinario del sistema.
-     */
+   //elimina un veterinario del sistema
     public function destroy(Veterinario $veterinario)
     {
         $veterinario->delete();

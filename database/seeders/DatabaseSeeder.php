@@ -22,7 +22,7 @@ class DatabaseSeeder extends Seeder
             'nombre' => 'Luis Paredes Ríos',
             'telefono' => '912345678',
             'email' => 'luis.paredes@email.com',
-        ]);
+        ]); 
 
         $mascota1 = Mascota::create([
             'propietario_id' => $prop1->id,
